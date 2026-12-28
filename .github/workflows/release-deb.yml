@@ -1,0 +1,36 @@
+name: Build and Release Debian Package
+
+on:
+  push:
+    tags:
+      - '*-debian'
+
+permissions:
+  contents: write
+
+jobs:
+  build-deb:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build .deb package
+        run: |
+          chmod +x build-deb.sh
+          ./build-deb.sh
+          ls -lh *.deb
+
+      - name: Create GitHub Release and attach .deb
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ./*.deb
+          name: ${{ github.ref_name }}
+          body: |
+            Debian / Ubuntu / Linux Mint `.deb` release for `${{ github.ref_name }}`.
+
+            ### Quick Install
+            ```bash
+            sudo apt install ./remote-code-server-setup_*_all.deb
+            vscode-stack-setup
+            ```
