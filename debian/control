@@ -1,0 +1,31 @@
+Source: remote-code-server-setup
+Section: admin
+Priority: optional
+Maintainer: mithereal <mithereal@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com
+Rules-Requires-Root: no
+
+Package: remote-code-server-setup
+Architecture: all
+Depends:
+ ${misc:Depends},
+ bash,
+ podman,
+ uidmap,
+ python3,
+ python3-gi,
+ gir1.2-gtk-4.0,
+ gir1.2-adw-1,
+ python3-cairo,
+ sudo,
+ curl
+Recommends:
+ code-server,
+ cloudflared
+Description: Isolated code-server, Cloudflare Tunnel & rootless PostGIS stack
+ Hardened remote development environment featuring code-server under an
+ unprivileged user, rootless Podman PostGIS via systemd Quadlet, Cloudflare
+ Tunnel integration, a GTK4/Libadwaita control dashboard, and event-driven
+ panel applets for Cinnamon, KDE Plasma, and GNOME.

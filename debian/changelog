@@ -1,0 +1,5 @@
+remote-code-server-setup (0.1.0-1) noble; urgency=medium
+
+  * Initial Ubuntu PPA release with multi-DE applets and GTK4 setup wizard.
+
+ -- mithereal <mithereal@gmail.com>  Mon, 28 Dec 2026 16:55:15 -0700

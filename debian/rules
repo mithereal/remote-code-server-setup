@@ -1,0 +1,16 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_install:
+	install -dm755 debian/remote-code-server-setup/usr/share/remote-code-server-setup
+	install -dm755 debian/remote-code-server-setup/usr/bin
+	install -Dm755 install-core.sh debian/remote-code-server-setup/usr/share/remote-code-server-setup/install-core.sh
+	install -Dm755 installer-ui.py debian/remote-code-server-setup/usr/share/remote-code-server-setup/installer-ui.py
+	install -Dm755 uninstall.sh debian/remote-code-server-setup/usr/share/remote-code-server-setup/uninstall.sh
+	cp -a bin applet plasmoid gnome-extension extensions debian/remote-code-server-setup/usr/share/remote-code-server-setup/
+	chmod 755 debian/remote-code-server-setup/usr/share/remote-code-server-setup/bin/vscode-tunnel-toggle
+	install -Dm755 uninstall.sh debian/remote-code-server-setup/usr/bin/vscode-stack-uninstall
+	printf '#!/usr/bin/env bash\nexport VSCODE_STACK_SHARE="/usr/share/remote-code-server-setup"\nexec /usr/share/remote-code-server-setup/install-core.sh --strict "$$@"\n' > debian/remote-code-server-setup/usr/bin/vscode-stack-setup
+	chmod 755 debian/remote-code-server-setup/usr/bin/vscode-stack-setup

@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "configure" ]; then
+  echo "==> To configure your isolated service user, schedule timers, and desktop applet,"
+  echo "    run as your normal desktop user (not root):"
+  echo ""
+  echo "      vscode-stack-setup"
+  echo ""
+fi
+
+#DEBHELPER#
+exit 0
