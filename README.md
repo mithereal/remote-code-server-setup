@@ -49,6 +49,8 @@ A hardened, scheduled remote development environment for Arch Linux featuring:
 
 ### Option 1: Arch User Repository (AUR)
 
+> **Note:** `code-server` is hosted in the AUR rather than Arch's official repositories. AUR helpers like `yay` or `paru` will resolve and build it automatically; if building manually with `makepkg -si`, install `code-server` (or `code-server-bin`) from the AUR first.
+
 1. **Install the package using your preferred AUR helper (e.g., `yay` or `paru`):**
    ```bash
    yay -S remote-code-server-setup
