@@ -37,7 +37,7 @@ Section: admin
 Priority: optional
 Architecture: all
 Installed-Size: ${INSTALLED_KB}
-Depends: bash, podman, uidmap, python3, python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1, python3-cairo, sudo, curl
+Depends: bash, podman, uidmap, slirp4netns, dbus-user-session, python3, python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1, python3-cairo, sudo, curl
 Recommends: code-server, cloudflared
 Maintainer: mithereal <https://github.com>
 Homepage: https://github.com

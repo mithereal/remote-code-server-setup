@@ -118,9 +118,11 @@ if [[ -n "$TUNNEL_TOKEN" ]]; then
   echo "==> Saving Cloudflare Tunnel token securely to ${SVC_HOME}/.cloudflared/tunnel.token..."
   printf '%s\n' "$TUNNEL_TOKEN" | sudo -u "$SVC_USER" tee "${SVC_HOME}/.cloudflared/tunnel.token" >/dev/null
   sudo chmod 0600 "${SVC_HOME}/.cloudflared/tunnel.token"
-  CF_EXEC="/usr/bin/cloudflared tunnel --no-autoupdate run --token-file ${SVC_HOME}/.cloudflared/tunnel.token"
+  CF_BIN="$(command -v cloudflared || echo /usr/bin/cloudflared)"
+  CF_EXEC="${CF_BIN} tunnel --no-autoupdate run --token-file ${SVC_HOME}/.cloudflared/tunnel.token"
 else
-  CF_EXEC="/usr/bin/cloudflared tunnel --config ${SVC_HOME}/.cloudflared/config.yml run"
+  CF_BIN="$(command -v cloudflared || echo /usr/bin/cloudflared)"
+  CF_EXEC="${CF_BIN} tunnel --config ${SVC_HOME}/.cloudflared/config.yml run"
 fi
 
 sudo tee /etc/systemd/system/cloudflared-vscode.service >/dev/null << UNIT_EOF
