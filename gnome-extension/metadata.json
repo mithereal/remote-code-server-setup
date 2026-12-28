@@ -1,0 +1,7 @@
+{
+  "uuid": "vscode-stack@local",
+  "name": "VS Code & PostGIS Stack Toggle",
+  "description": "Event-driven top bar indicator for code-server, Cloudflare Tunnel, and PostGIS.",
+  "shell-version": ["45", "46", "47", "48"],
+  "version": 1
+}

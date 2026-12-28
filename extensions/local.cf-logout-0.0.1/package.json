@@ -1,0 +1,75 @@
+{
+  "name": "cf-logout",
+  "displayName": "Cloudflare Logout Button",
+  "version": "0.0.2",
+  "publisher": "local",
+  "engines": { "vscode": "^1.70.0" },
+  "extensionKind": ["workspace"],
+  "activationEvents": ["*"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "cf-logout.logout", "title": "Cloudflare: Log Out (Default Action)" },
+      { "command": "cf-logout.logoutCloudflare", "title": "Cloudflare: Log Out of Cloudflare Access" },
+      { "command": "cf-logout.logoutSession", "title": "Cloudflare: Log Out of code-server Session Only" },
+      { "command": "cf-logout.setDomain", "title": "Cloudflare: Set or Reset Domain" },
+      { "command": "cf-logout.setButtonText", "title": "Cloudflare: Set Button Text" },
+      { "command": "cf-logout.toggleConfirm", "title": "Cloudflare: Toggle Confirmation" },
+      { "command": "cf-logout.choosePreset", "title": "Cloudflare: Choose Button Color Preset" },
+      { "command": "cf-logout.openColorPicker", "title": "Cloudflare: Open Visual Color Picker" }
+    ],
+    "keybindings": [
+      {
+        "command": "cf-logout.logoutSession",
+        "key": "ctrl+alt+l"
+      }
+    ],
+    "configuration": {
+      "title": "Cloudflare Logout",
+      "properties": {
+        "cfLogout.domain": {
+          "type": "string",
+          "scope": "application",
+          "default": "",
+          "description": "Your vscode-server domain (e.g., https://example.com)."
+        },
+        "cfLogout.defaultAction": {
+          "type": "string",
+          "scope": "application",
+          "enum": ["cloudflare", "session", "ask"],
+          "enumDescriptions": [
+            "Log out of Cloudflare Zero Trust Access (/cdn-cgi/access/logout)",
+            "Log out of code-server session only (/logout)",
+            "Ask which logout to perform on click"
+          ],
+          "default": "cloudflare",
+          "description": "Default action when clicking the status bar button."
+        },
+        "cfLogout.buttonText": {
+          "type": "string",
+          "scope": "application",
+          "default": "$(sign-out) CF Logout",
+          "description": "Text and Codicon icon displayed on the status bar button."
+        },
+        "cfLogout.confirmLogout": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "description": "Ask for confirmation before logging out."
+        },
+        "cfLogout.textColor": {
+          "type": "string",
+          "scope": "application",
+          "default": "",
+          "markdownDescription": "Hex text/icon color (leave empty to match IDE theme). **[Open Visual Color Picker](command:cf-logout.openColorPicker)** or **[Choose Preset](command:cf-logout.choosePreset)**."
+        },
+        "cfLogout.backgroundColor": {
+          "type": "string",
+          "scope": "application",
+          "default": "",
+          "markdownDescription": "Hex background color (leave empty to match IDE theme). **[Open Visual Color Picker](command:cf-logout.openColorPicker)** or **[Choose Preset](command:cf-logout.choosePreset)**."
+        }
+      }
+    }
+  }
+}

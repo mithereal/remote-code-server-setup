@@ -1,0 +1,18 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "mithereal"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Event-driven status icons for code-server, Cloudflare Tunnel, and PostGIS.",
+        "Icon": "utilities-terminal",
+        "Id": "org.local.vscodestack",
+        "License": "MIT",
+        "Name": "VS Code & PostGIS Stack Toggle",
+        "Version": "0.1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
