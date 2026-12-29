@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PPA_TARGET="${1:-ppa:mithereal/remote-code-server-setup}"
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PPA_TARGET="${1:-ppa:mithereal/remote-code-server-setup}"
+GPG_KEY="${2:-$(sed -n 's/^Maintainer:.*<\([^>]*\)>.*/\1/p' "${REPO_DIR}/debian/control")}"
 
 PKG="$(dpkg-parsechangelog -l "${REPO_DIR}/debian/changelog" -S Source 2>/dev/null || awk '/^Source:/{print $2}' "${REPO_DIR}/debian/control")"
 VER="$(head -n 1 "${REPO_DIR}/debian/changelog" | sed -E 's/^[^(]+\(([^)]+)\).*/\1/')"
@@ -33,8 +34,8 @@ if [[ ! -f "$DSC_FILE" || ! -f "$CHANGES_FILE" ]]; then
 fi
 
 echo "==> Signing .dsc and _source.changes with your host GPG key..."
-gpg --clearsign --armor --output "${DSC_FILE}.asc" "$DSC_FILE" && mv "${DSC_FILE}.asc" "$DSC_FILE"
-gpg --clearsign --armor --output "${CHANGES_FILE}.asc" "$CHANGES_FILE" && mv "${CHANGES_FILE}.asc" "$CHANGES_FILE"
+gpg --local-user "$GPG_KEY" --clearsign --armor --output "${DSC_FILE}.asc" "$DSC_FILE" && mv "${DSC_FILE}.asc" "$DSC_FILE"
+gpg --local-user "$GPG_KEY" --clearsign --armor --output "${CHANGES_FILE}.asc" "$CHANGES_FILE" && mv "${CHANGES_FILE}.asc" "$CHANGES_FILE"
 
 echo "==> Uploading signed source package to ${PPA_TARGET} via dput..."
 podman run --rm \
