@@ -34,15 +34,20 @@ if [[ ! -f "$DSC_FILE" || ! -f "$CHANGES_FILE" ]]; then
 fi
 
 echo "==> Signing .dsc and _source.changes with your host GPG key..."
-gpg --local-user "$GPG_KEY" --clearsign --armor --output "${DSC_FILE}.asc" "$DSC_FILE" && mv "${DSC_FILE}.asc" "$DSC_FILE"
-gpg --local-user "$GPG_KEY" --clearsign --armor --output "${CHANGES_FILE}.asc" "$CHANGES_FILE" && mv "${CHANGES_FILE}.asc" "$CHANGES_FILE"
+gpg --local-user "$GPG_KEY" --clearsign --armor --output "${DSC_FILE}.asc" "$DSC_FILE"
+mv "${DSC_FILE}.asc" "$DSC_FILE"
+gpg --local-user "$GPG_KEY" --clearsign --armor --output "${CHANGES_FILE}.asc" "$CHANGES_FILE"
+mv "${CHANGES_FILE}.asc" "$CHANGES_FILE"
+
+echo "==> Exporting public key for dput signature verification..."
+gpg --export "$GPG_KEY" > "${STAGE}/pub.gpg"
 
 echo "==> Uploading signed source package to ${PPA_TARGET} via dput..."
 podman run --rm \
   -v "${STAGE}:/build:Z" \
   -w /build \
   docker.io/library/ubuntu:24.04 \
-  bash -c "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq dput ca-certificates >/dev/null && dput '${PPA_TARGET}' '${PKG}_${VER}_source.changes'"
+  bash -c "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq dput ca-certificates >/dev/null && gpg --import /build/pub.gpg && dput '${PPA_TARGET}' '${PKG}_${VER}_source.changes'"
 
 rm -rf "$STAGE"
 echo "==> Done! Launchpad will build ${PKG} (${VER}) and notify you by email."
