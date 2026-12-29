@@ -72,7 +72,7 @@ A hardened, scheduled remote development environment for Arch Linux, Ubuntu, Deb
 
 1. **Download and install the `.deb` package from GitHub Releases:**
    ```bash
-   curl -fLO "https://github.com" && \
+   curl -fLO "https://github.commithereal/remote-code-server-setup/releases/download/v0.1.0-debian/remote-code-server-setup_0.1.0-1_all.deb" && \
    sudo apt install ./remote-code-server-setup_0.1.0-1_all.deb && \
    rm -f remote-code-server-setup_0.1.0-1_all.deb
    ```
@@ -85,7 +85,7 @@ A hardened, scheduled remote development environment for Arch Linux, Ubuntu, Deb
 
 1. **Clone the repository and enter the directory:**
    ```bash
-   git clone https://github.com
+   git clone https://github.commithereal/remote-code-server-setup.git
    cd remote-code-server-setup
    ```
 2. **Run the installer as your regular desktop user (not `root`):**
